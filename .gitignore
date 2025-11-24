@@ -1,5 +1,8 @@
 lemp-app/venv/
 myapp/venv/
+cron_assignment/venv/
+/venv/
 *.csv
 .*
 */__pycache__/*
+*/secrets.toml

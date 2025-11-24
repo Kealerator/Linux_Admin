@@ -1,14 +1,32 @@
 import streamlit as st
+import mysql.connector
 import pandas as pd
-import plotly.express as px
 
-def main():
-    st.title("Some data")
-    df = pd.read_csv("dataset.csv")
-    ff = px.scatter(df, x="DATE", y="TEMP")
-    st.plotly_chart(ff, use_container_width=True)
+# Load MySQL credentials from .streamlit/secrets.toml
+host = st.secrets["mysql"]["host"]
+user = st.secrets["mysql"]["username"]
+password = st.secrets["mysql"]["password"]
+database = st.secrets["mysql"]["database"]
 
-if __name__ == "__main__":
-    main()
+# Initialize the MySQL connection
+try:
+    conn = mysql.connector.connect(
+        host=host,
+        user=user,
+        password=password,
+        database=database
+    )
 
+    # Read from the weather_data table
+    df = pd.read_sql('SELECT * FROM weather_data ORDER BY timestamp DESC LIMIT 50', conn)
+
+    # Close the connection
+    conn.close()
+
+    # Display the data in Streamlit
+    st.title('Säädata Helsingistä')
+    st.dataframe(df)
+
+except mysql.connector.Error as err:
+    st.error(f"Error: {err}")
 

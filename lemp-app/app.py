@@ -50,7 +50,7 @@ def home():
         <div class="container">
             <h1>Current Timestamp</h1>
             <p style="font-size: 24px;">{result[0]}</p>
-            <a href="http://86.50.20.182/data-analysis/">Here to data analytics</a>
+            <a href="http://195.148.21.102/data-analysis/">Here to data analytics</a>
         </div>
     </body>
     </html>
